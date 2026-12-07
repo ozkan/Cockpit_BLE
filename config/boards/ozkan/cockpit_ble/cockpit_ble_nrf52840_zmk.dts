@@ -30,8 +30,8 @@
 		zmk,kscan = &kscan0;
 		zmk,physical-layout = &cockpit_ble_full_layout;
 		zmk,underglow = &led_strip;
-		zephyr,console = &cdc_acm_uart;
 		zmk,battery = &vbatt;
+		//zephyr,console = &cdc_acm_uart;
 	};
 
 	leds {
@@ -132,20 +132,13 @@
 };
 
 &reg1 {
-    regulator-initial-mode = <NRF5X_REG_MODE_LDO>; //<NRF5X_REG_MODE_DCDC>;
+    regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
 };
 
 
-/* NOT:
- * reg0 için status = "disabled" yazmak bu kademeyi kapatmaz.
- * Bu satır yalnızca REG0'ın DC/DC modunu devreye almayı iptal eder, kademe varsayılan LDO modunda çalışmaya devam eder.
- * Buna ölçüm (mA) sonucuda karar verin. Her iki modu test edin. 
- * özkan 
- */ 
- 
-&reg0 {
-    status = "okay";
-};
+// &reg0 {
+// 	status = "okay";
+// };
 
 
 &gpiote {
