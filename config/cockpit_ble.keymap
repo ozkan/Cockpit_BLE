@@ -26,14 +26,6 @@
   quick_tap_ms = <200>;
 };
 
-&left_encoder {
-     resolution = <4>; 
-};
-&right_encoder {
-     resolution = <4>; 
-};
-
-
 / {
     conditional_layers {
         compatible = "zmk,conditional-layers";
